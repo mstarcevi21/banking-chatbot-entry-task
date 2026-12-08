@@ -2,8 +2,9 @@ welcome:
   id: welcome
   name: Welcome
   message: >
-    Welcome! I am a demo banking assistant. I can help with card blocking,
-    loan information, account-data limitations or connecting you to a human agent.
+    Welcome! I am a demo banking assistant. I can help with blocking a lost or stolen card,
+    managing your card (activation, PIN, limits, mobile wallets), account and service fees,
+    loan information, branch and contact details, or connecting you to a human agent.
 
 routes:
   - id: card_blocking
@@ -212,4 +213,5 @@ fallback:
   id: fallback
   response: >
     I am not sure which banking topic this belongs to. Could you rephrase your question
-    or ask about card blocking, loans, account balance, or general banking help?
+    or ask about card blocking, card management, fees, loans, account balance,
+    branch and contact details, or general banking help?
