@@ -1,0 +1,183 @@
+Routing evaluation | threshold = 0.55 | cases = 32
+====================================================================================================
+PASS [baseline/en] I can't find my debit card anywhere
+     expected: card_blocking          selected: card_blocking          score: 0.753
+     nearest example: 'I lost my card' (card_blocking)
+     runner-up: account_balance (0.524), margin 0.229
+
+PASS [baseline/en] Someone took my wallet with my credit card in it
+     expected: card_blocking          selected: card_blocking          score: 0.795
+     nearest example: 'My card was stolen' (card_blocking)
+     runner-up: agent_handoff (0.540), margin 0.255
+
+PASS [baseline/en] Please block my card right now
+     expected: card_blocking          selected: card_blocking          score: 0.756
+     nearest example: 'Block my debit card' (card_blocking)
+     runner-up: agent_handoff (0.506), margin 0.250
+
+PASS [baseline/en] There are payments on my card that I did not make
+     expected: card_blocking          selected: card_blocking          score: 0.723
+     nearest example: 'Someone used my card without permission' (card_blocking)
+     runner-up: account_balance (0.598), margin 0.125
+
+PASS [baseline/en] I'd like to finance a new car, what are my options?
+     expected: loan_info              selected: loan_info              score: 0.607
+     nearest example: 'What loans do you offer?' (loan_info)
+     runner-up: account_balance (0.511), margin 0.096
+
+PASS [baseline/en] What do I need to apply for a mortgage?
+     expected: loan_info              selected: loan_info              score: 0.713
+     nearest example: 'What documents do I need for a loan?' (loan_info)
+     runner-up: agent_handoff (0.506), margin 0.207
+
+PASS [baseline/en] Do you offer personal loans for students?
+     expected: loan_info              selected: loan_info              score: 0.775
+     nearest example: 'What loans do you offer?' (loan_info)
+     runner-up: agent_handoff (0.493), margin 0.281
+
+PASS [baseline/en] How much is left in my checking account?
+     expected: account_balance        selected: account_balance        score: 0.703
+     nearest example: 'How much money do I have?' (account_balance)
+     runner-up: redis_counter (0.489), margin 0.214
+
+PASS [baseline/en] List my recent payments
+     expected: account_balance        selected: account_balance        score: 0.804
+     nearest example: 'Show my latest transactions' (account_balance)
+     runner-up: loan_info (0.496), margin 0.308
+
+PASS [baseline/en] Has my paycheck been deposited yet?
+     expected: account_balance        selected: account_balance        score: 0.719
+     nearest example: 'Did my salary arrive?' (account_balance)
+     runner-up: card_blocking (0.498), margin 0.222
+
+PASS [baseline/en] Hey there!
+     expected: small_talk             selected: small_talk             score: 0.796
+     nearest example: 'Hello' (small_talk)
+     runner-up: agent_handoff (0.557), margin 0.239
+
+PASS [baseline/en] Thank you so much, that helped
+     expected: small_talk             selected: small_talk             score: 0.787
+     nearest example: 'Thanks' (small_talk)
+     runner-up: agent_handoff (0.490), margin 0.297
+
+FAIL [baseline/en] What can you do? [AMBIGUOUS, NEAR-THRESHOLD]
+     expected: small_talk             selected: loan_info              score: 0.566
+     nearest example: 'What loans do you offer?' (loan_info)
+     runner-up: agent_handoff (0.565), margin 0.000
+
+PASS [baseline/en] Let me speak to a real person please
+     expected: agent_handoff          selected: agent_handoff          score: 0.838
+     nearest example: 'I want to talk to a human' (agent_handoff)
+     runner-up: small_talk (0.540), margin 0.297
+
+PASS [baseline/en] Can I get a call from a bank employee?
+     expected: agent_handoff          selected: agent_handoff          score: 0.784
+     nearest example: 'I want to speak with a bank representative' (agent_handoff)
+     runner-up: card_blocking (0.525), margin 0.259
+
+PASS [baseline/en] You are useless, get me an operator [NEAR-THRESHOLD]
+     expected: agent_handoff          selected: agent_handoff          score: 0.571
+     nearest example: 'Can someone call me?' (agent_handoff)
+     runner-up: small_talk (0.533), margin 0.038
+
+PASS [baseline/en] Bump my counter by one
+     expected: redis_counter          selected: redis_counter          score: 0.727
+     nearest example: 'Increment my counter' (redis_counter)
+     runner-up: card_blocking (0.492), margin 0.235
+
+PASS [baseline/en] Run the Redis test again
+     expected: redis_counter          selected: redis_counter          score: 0.863
+     nearest example: 'Test Redis' (redis_counter)
+     runner-up: weather_lookup (0.429), margin 0.433
+
+PASS [baseline/en] Will I need an umbrella today? [NEAR-THRESHOLD]
+     expected: weather_lookup         selected: weather_lookup         score: 0.579
+     nearest example: 'Give me a weather demo' (weather_lookup)
+     runner-up: small_talk (0.480), margin 0.099
+
+PASS [baseline/en] How warm is it outside right now?
+     expected: weather_lookup         selected: weather_lookup         score: 0.809
+     nearest example: 'Is it cold outside?' (weather_lookup)
+     runner-up: account_balance (0.506), margin 0.302
+
+FAIL [baseline/en] What's the capital of Croatia?
+     expected: fallback               selected: weather_lookup         score: 0.612
+     nearest example: 'What is the weather in Zagreb?' (weather_lookup)
+     runner-up: small_talk (0.425), margin 0.186
+     note: Observed in manual test: landed on weather_lookup via the 'Zagreb' example
+
+PASS [baseline/en] Write me a poem about cats
+     expected: fallback               selected: fallback               score: 0.465
+     nearest example: 'I want to talk to a human' (agent_handoff)
+     runner-up: small_talk (0.445), margin 0.020
+
+PASS [baseline/en] Who won the football match last night?
+     expected: fallback               selected: fallback               score: 0.439
+     nearest example: 'Who are you?' (small_talk)
+     runner-up: redis_counter (0.432), margin 0.007
+
+PASS [baseline/en] How do I cook pasta carbonara?
+     expected: fallback               selected: fallback               score: 0.405
+     nearest example: 'Is it cold outside?' (weather_lookup)
+     runner-up: agent_handoff (0.399), margin 0.006
+
+FAIL [language_probe/hr] Izgubio sam karticu
+     expected: card_blocking          selected: fallback               score: 0.463
+     nearest example: 'Hello' (small_talk)
+     runner-up: card_blocking (0.425), margin 0.038
+
+FAIL [language_probe/hr] Ukradena mi je kreditna kartica
+     expected: card_blocking          selected: fallback               score: 0.462
+     nearest example: 'I think my card has been compromised' (card_blocking)
+     runner-up: small_talk (0.440), margin 0.022
+
+FAIL [language_probe/hr] Koje kredite nudite?
+     expected: loan_info              selected: fallback               score: 0.439
+     nearest example: 'What is the weather in Zagreb?' (weather_lookup)
+     runner-up: card_blocking (0.416), margin 0.023
+
+FAIL [language_probe/hr] Koliko imam novca na računu?
+     expected: account_balance        selected: fallback               score: 0.506
+     nearest example: 'What is the weather in Zagreb?' (weather_lookup)
+     runner-up: small_talk (0.492), margin 0.014
+
+FAIL [language_probe/hr] Želim razgovarati s čovjekom
+     expected: agent_handoff          selected: fallback               score: 0.477
+     nearest example: 'What is the weather in Zagreb?' (weather_lookup)
+     runner-up: redis_counter (0.446), margin 0.031
+
+FAIL [language_probe/hr] Bok!
+     expected: small_talk             selected: fallback               score: 0.467
+     nearest example: 'Hello' (small_talk)
+     runner-up: weather_lookup (0.433), margin 0.034
+
+FAIL [language_probe/hr] Kakvo je vrijeme vani?
+     expected: weather_lookup         selected: fallback               score: 0.494
+     nearest example: 'I want to talk to a human' (agent_handoff)
+     runner-up: small_talk (0.475), margin 0.019
+
+PASS [language_probe/hr] Koji je glavni grad Francuske?
+     expected: fallback               selected: fallback               score: 0.515
+     nearest example: 'What is the weather in Zagreb?' (weather_lookup)
+     runner-up: small_talk (0.474), margin 0.041
+
+====================================================================================================
+Summary by expected route
+  account_balance            3/4   passed
+  agent_handoff              3/4   passed
+  card_blocking              4/6   passed
+  fallback                   4/5   passed
+  loan_info                  3/4   passed
+  redis_counter              2/2   passed
+  small_talk                 2/4   passed
+  weather_lookup             2/3   passed
+
+Summary by group
+  baseline                  22/24  passed
+  language_probe             1/8   passed
+
+Summary by language
+  en                        22/24  passed
+  hr                         1/8   passed
+
+TOTAL: 23/32 passed (72 %)

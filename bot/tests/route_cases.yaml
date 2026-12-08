@@ -1,0 +1,67 @@
+# Routing test cases for eval_routes.py
+#
+# Each case is a user message and the route it SHOULD end on.
+# Messages are deliberately paraphrased, not copied from routes.yaml examples:
+# an exact copy of an example always scores ~1.0 and proves nothing.
+#
+# Fields:
+#   text      user message
+#   expected  route id from routes.yaml, or "fallback"
+#   group     which feature the case belongs to ("baseline" = routes that existed before Task 1)
+#   lang      en | hr
+#   note      optional reason the case exists
+
+cases:
+  # --- card_blocking -------------------------------------------------------
+  - {text: "I can't find my debit card anywhere", expected: card_blocking}
+  - {text: "Someone took my wallet with my credit card in it", expected: card_blocking}
+  - {text: "Please block my card right now", expected: card_blocking}
+  - {text: "There are payments on my card that I did not make", expected: card_blocking}
+
+  # --- loan_info -----------------------------------------------------------
+  - {text: "I'd like to finance a new car, what are my options?", expected: loan_info}
+  - {text: "What do I need to apply for a mortgage?", expected: loan_info}
+  - {text: "Do you offer personal loans for students?", expected: loan_info}
+
+  # --- account_balance -----------------------------------------------------
+  - {text: "How much is left in my checking account?", expected: account_balance}
+  - {text: "List my recent payments", expected: account_balance}
+  - {text: "Has my paycheck been deposited yet?", expected: account_balance}
+
+  # --- small_talk ----------------------------------------------------------
+  - {text: "Hey there!", expected: small_talk}
+  - {text: "Thank you so much, that helped", expected: small_talk}
+  - {text: "What can you do?", expected: small_talk}
+
+  # --- agent_handoff -------------------------------------------------------
+  - {text: "Let me speak to a real person please", expected: agent_handoff}
+  - {text: "Can I get a call from a bank employee?", expected: agent_handoff}
+  - {text: "You are useless, get me an operator", expected: agent_handoff}
+
+  # --- redis_counter -------------------------------------------------------
+  - {text: "Bump my counter by one", expected: redis_counter}
+  - {text: "Run the Redis test again", expected: redis_counter}
+
+  # --- weather_lookup ------------------------------------------------------
+  - {text: "Will I need an umbrella today?", expected: weather_lookup}
+  - {text: "How warm is it outside right now?", expected: weather_lookup}
+
+  # --- fallback: clearly unrelated messages ---------------------------------
+  - {text: "What's the capital of Croatia?", expected: fallback, note: "Observed in manual test: landed on weather_lookup via the 'Zagreb' example"}
+  - {text: "Write me a poem about cats", expected: fallback}
+  - {text: "Who won the football match last night?", expected: fallback}
+  - {text: "How do I cook pasta carbonara?", expected: fallback}
+
+  # --- Language probe: Croatian messages ---------------------------------------
+  # Out of scope: the bot, its examples and corpus are English, and none of the
+  # 110 user messages in the provided conversation history are Croatian.
+  # These cases only MEASURE how the router treats Croatian input; they are
+  # expected to fail and are reported as a finding (see Task 3), not fixed here.
+  - {text: "Izgubio sam karticu", expected: card_blocking, lang: hr, group: language_probe}
+  - {text: "Ukradena mi je kreditna kartica", expected: card_blocking, lang: hr, group: language_probe}
+  - {text: "Koje kredite nudite?", expected: loan_info, lang: hr, group: language_probe}
+  - {text: "Koliko imam novca na računu?", expected: account_balance, lang: hr, group: language_probe}
+  - {text: "Želim razgovarati s čovjekom", expected: agent_handoff, lang: hr, group: language_probe}
+  - {text: "Bok!", expected: small_talk, lang: hr, group: language_probe}
+  - {text: "Kakvo je vrijeme vani?", expected: weather_lookup, lang: hr, group: language_probe}
+  - {text: "Koji je glavni grad Francuske?", expected: fallback, lang: hr, group: language_probe}
