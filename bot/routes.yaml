@@ -51,6 +51,31 @@ routes:
       I cannot access real account data in this demo. In a real banking system,
       this route would call a secure account API after user authentication.
 
+  - id: account_fees
+    name: Account and Service Fees
+    description: >
+      User asks how much a banking service costs: account maintenance fees,
+      card annual fees, transfer and payment fees, ATM or cash withdrawal fees,
+      or fee waivers and discounts.
+    type: rag
+    corpus:
+      - corpus/account_fees.md
+    examples:
+      - What is the monthly fee for a current account?
+      - How high is the account maintenance fee?
+      - Is there a fee for sending money to another bank?
+      - What is the fee for an international payment?
+      - Is there an ATM fee for withdrawing cash at another bank?
+      - What is the annual fee for a credit card?
+      - What is the fee for a replacement card?
+      - Do students or pensioners get a discount on account fees?
+      - Is there a currency conversion fee for card payments abroad?
+    response_style: >
+      Quote the exact amounts and conditions from the fee schedule, including the currency.
+      If the user asks about a fee that is not in the schedule, say that it is not listed
+      instead of estimating it. Mention briefly that this is a simulated demo price list.
+      Do not claim to know which fees were charged to the user's own account.
+
   - id: small_talk
     name: Small Talk
     description: Greeting, thanks, goodbye, or general casual conversation.

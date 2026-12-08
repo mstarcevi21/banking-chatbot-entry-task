@@ -52,6 +52,23 @@ cases:
   - {text: "Who won the football match last night?", expected: fallback}
   - {text: "How do I cook pasta carbonara?", expected: fallback}
 
+  # --- account_fees (Task 1) ----------------------------------------------
+  # Paraphrases of the intent
+  - {text: "How much is the monthly charge for a Standard account?", expected: account_fees, group: account_fees}
+  - {text: "Is it free to transfer money to my friend at a different bank?", expected: account_fees, group: account_fees}
+  - {text: "What does a SWIFT payment to the USA cost?", expected: account_fees, group: account_fees}
+  - {text: "Will I be charged for using an ATM abroad?", expected: account_fees, group: account_fees}
+  - {text: "How much do I pay for a replacement card?", expected: account_fees, group: account_fees, note: "Fee question about a card; must not go to card_blocking"}
+  - {text: "Are there any discounts on fees for pensioners?", expected: account_fees, group: account_fees}
+  - {text: "Does the Gold credit card have a yearly fee?", expected: account_fees, group: account_fees}
+  # Neighbouring intents that must stay on their own routes
+  - {text: "Show me the fees that were taken from my account last month", expected: account_balance, group: account_fees, note: "Personal account data, not the price list"}
+  - {text: "What is the interest rate on a car loan?", expected: loan_info, group: account_fees, note: "Interest rate is loan info, not a fee"}
+  - {text: "My card was stolen, block it", expected: card_blocking, group: account_fees}
+  # Price questions unrelated to banking must not be pulled in by fee examples
+  - {text: "How much does a new iPhone cost?", expected: fallback, group: account_fees}
+  - {text: "What is the price of a cinema ticket?", expected: fallback, group: account_fees}
+
   # --- Language probe: Croatian messages ---------------------------------------
   # Out of scope: the bot, its examples and corpus are English, and none of the
   # 110 user messages in the provided conversation history are Croatian.
