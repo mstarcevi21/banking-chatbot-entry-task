@@ -22,6 +22,32 @@ routes:
     response_style: >
       Be calm, concise, and action-oriented. Tell the user what to do immediately.
 
+  - id: card_management
+    name: Card Management
+    description: >
+      User needs help using or managing a card they have: activating a new card,
+      changing or recovering a PIN, a locked PIN, card limits, contactless payments,
+      Apple Pay or Google Pay, declined online payments, or card expiry and renewal.
+      Not for lost, stolen or misused cards.
+    type: rag
+    corpus:
+      - corpus/card_management.md
+    examples:
+      - How do I activate my new card?
+      - I forgot my card PIN
+      - How can I change my PIN?
+      - I entered the wrong PIN three times and now it doesn't work
+      - How do I raise my daily spending limit?
+      - Can I add my card to Apple Pay or Google Pay?
+      - My card expires next month, will I get a new one?
+      - Why was my online card payment declined?
+    response_style: >
+      Answer only with the steps and facts written in the card management guide.
+      Do not add steps from general knowledge about apps, phones or other banks;
+      if the guide does not describe something, say that it is not covered.
+      If the user's situation sounds like a lost, stolen or misused card, tell them to
+      block the card immediately. Do not claim you can see or change the user's card settings.
+
   - id: loan_info
     name: Loan Information
     description: User asks about loan types, eligibility, interest rates, or required documents.

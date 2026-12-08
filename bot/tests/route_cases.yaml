@@ -6,7 +6,8 @@
 #
 # Fields:
 #   text      user message
-#   expected  route id from routes.yaml, or "fallback"
+#   expected  route id from routes.yaml, or "fallback", or a list of equally
+#             acceptable route ids when two routes intentionally share a fact
 #   group     which feature the case belongs to ("baseline" = routes that existed before Task 1)
 #   lang      en | hr
 #   note      optional reason the case exists
@@ -68,6 +69,24 @@ cases:
   # Price questions unrelated to banking must not be pulled in by fee examples
   - {text: "How much does a new iPhone cost?", expected: fallback, group: account_fees}
   - {text: "What is the price of a cinema ticket?", expected: fallback, group: account_fees}
+
+  # --- card_management (Task 1) -------------------------------------------
+  # Paraphrases of the intent
+  - {text: "I just received my new debit card, what do I do now?", expected: card_management, group: card_management}
+  - {text: "I can't remember the PIN for my credit card", expected: card_management, group: card_management}
+  - {text: "My PIN is blocked after too many wrong tries", expected: card_management, group: card_management}
+  - {text: "How do I set a higher ATM withdrawal limit?", expected: card_management, group: card_management}
+  - {text: "Can I pay with my phone instead of the card?", expected: card_management, group: card_management}
+  - {text: "My card is not working for online shopping", expected: card_management, group: card_management}
+  - {text: "When will I get a replacement for my expiring card?", expected: card_management, group: card_management, note: "Renewal, not the replacement-card fee"}
+  # Neighbouring intents that must stay on their own routes
+  - {text: "I lost my credit card yesterday", expected: card_blocking, group: card_management}
+  - {text: "Somebody made purchases with my card that I don't recognise", expected: card_blocking, group: card_management}
+  - {text: "How much does it cost to get a new PIN by post?", expected: [account_fees, card_management], group: card_management, note: "The EUR 3.00 PIN fee is intentionally in both documents, so either route answers correctly"}
+  - {text: "What is the annual fee for the Gold card?", expected: account_fees, group: card_management}
+  # Unrelated messages with card/PIN-like words
+  - {text: "How do I reset my Netflix password?", expected: fallback, group: card_management}
+  - {text: "Where can I buy a birthday card?", expected: fallback, group: card_management}
 
   # --- Language probe: Croatian messages ---------------------------------------
   # Out of scope: the bot, its examples and corpus are English, and none of the

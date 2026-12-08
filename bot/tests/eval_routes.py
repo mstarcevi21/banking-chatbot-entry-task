@@ -51,6 +51,11 @@ def load_cases(path: Path, group: str | None) -> list[dict]:
             raise ValueError(f"Every case needs 'text' and 'expected': {case}")
         case.setdefault("group", "baseline")
         case.setdefault("lang", "en")
+        # "expected" may be a single route id or a list of equally acceptable
+        # route ids (used where two routes intentionally share the same fact).
+        expected = case["expected"]
+        case["accepted"] = list(expected) if isinstance(expected, list) else [expected]
+        case["expected"] = " | ".join(case["accepted"])
         if group is None or case["group"] == group:
             cases.append(case)
     return cases
@@ -93,7 +98,7 @@ def evaluate(router: SemanticRouter, cases: list[dict]) -> list[dict]:
                 "runner_up": runner_route,
                 "runner_up_score": runner_score,
                 "margin": top_score - runner_score,
-                "passed": selected == case["expected"],
+                "passed": selected in case["accepted"],
             }
         )
     return results
@@ -159,7 +164,7 @@ def main() -> int:
 
     known_routes = {route.id for route in config.routes} | {config.fallback.id}
     cases = load_cases(args.cases, args.group)
-    unknown = sorted({c["expected"] for c in cases} - known_routes)
+    unknown = sorted({route for c in cases for route in c["accepted"]} - known_routes)
     if unknown:
         print(f"Warning: cases expect routes that are not in routes.yaml: {unknown}", file=sys.stderr)
 
