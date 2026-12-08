@@ -88,6 +88,23 @@ cases:
   - {text: "How do I reset my Netflix password?", expected: fallback, group: card_management}
   - {text: "Where can I buy a birthday card?", expected: fallback, group: card_management}
 
+  # --- branch_contact_info (Task 1) ----------------------------------------
+  # Paraphrases of the intent
+  - {text: "When does your office close today?", expected: branch_contact_info, group: branch_contact_info}
+  - {text: "Are you open on weekends?", expected: branch_contact_info, group: branch_contact_info}
+  - {text: "Which number should I call for help?", expected: branch_contact_info, group: branch_contact_info}
+  - {text: "Can I send you an email with my question?", expected: branch_contact_info, group: branch_contact_info}
+  - {text: "Is there a Demo Bank cash machine near me?", expected: branch_contact_info, group: branch_contact_info}
+  - {text: "Where is your branch located?", expected: branch_contact_info, group: branch_contact_info}
+  # Neighbouring intents that must stay on their own routes
+  - {text: "Connect me with a support agent now", expected: agent_handoff, group: branch_contact_info, note: "Wants a human now, not contact details"}
+  - {text: "Please have someone from the bank call me back", expected: agent_handoff, group: branch_contact_info}
+  - {text: "How much is the fee for using another bank's ATM?", expected: account_fees, group: branch_contact_info, note: "ATM fee, not ATM location"}
+  - {text: "Someone stole my card, who do I call?", expected: card_blocking, group: branch_contact_info, note: "Urgent card case; the static reply also covers it, but card_blocking is better"}
+  # Unrelated "opening hours / where is" questions
+  - {text: "What time does the supermarket open?", expected: fallback, group: branch_contact_info}
+  - {text: "Where is the nearest pharmacy?", expected: fallback, group: branch_contact_info}
+
   # --- Language probe: Croatian messages ---------------------------------------
   # Out of scope: the bot, its examples and corpus are English, and none of the
   # 110 user messages in the provided conversation history are Croatian.

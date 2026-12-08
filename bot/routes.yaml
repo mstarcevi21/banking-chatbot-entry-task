@@ -102,6 +102,35 @@ routes:
       instead of estimating it. Mention briefly that this is a simulated demo price list.
       Do not claim to know which fees were charged to the user's own account.
 
+  - id: branch_contact_info
+    name: Branch and Contact Information
+    description: >
+      User asks how to contact the bank or where to find it: customer support phone
+      number or email, branch opening hours, branch or ATM locations, and support
+      availability. Not a request to be transferred to a human agent right now.
+    type: static
+    examples:
+      - What are the opening hours of your bank branches?
+      - Is the Demo Bank branch open on Saturday?
+      - What is the bank's customer support phone number?
+      - What are the bank's contact details?
+      - What is the bank's email address for customer support?
+      - Where can I find a Demo Bank branch?
+      - Where is the nearest Demo Bank ATM?
+      - Is the bank's support line available 24/7?
+    static_response: |
+      Demo Bank contact information (simulated demo data):
+
+      - Customer support phone: +385 1 000 0000 (demo number)
+          Lost or stolen cards: 24/7, every day of the year
+          Other questions: Monday to Friday 08:00-20:00, Saturday 08:00-13:00
+      - Email: support@demobank.example (reply within 1 business day)
+      - Branches: Monday to Friday 08:00-19:00, Saturday 08:00-12:00, closed on Sundays and public holidays
+      - Branch and ATM locator: mobile banking app > Locations, or www.demobank.example/locations
+
+      If your card is lost or stolen, block it right away in the mobile app or by phone.
+      If you would like a person to take over this conversation, just ask me to connect you with an agent.
+
   - id: small_talk
     name: Small Talk
     description: Greeting, thanks, goodbye, or general casual conversation.
