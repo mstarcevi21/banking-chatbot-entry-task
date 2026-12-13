@@ -118,3 +118,20 @@ cases:
   - {text: "Bok!", expected: small_talk, lang: hr, group: language_probe}
   - {text: "Kakvo je vrijeme vani?", expected: weather_lookup, lang: hr, group: language_probe}
   - {text: "Koji je glavni grad Francuske?", expected: fallback, lang: hr, group: language_probe}
+
+  # --- fastest_finger (Task 2) ---------------------------------------------
+  # Paraphrases of a clear wish to enter (rules, Article 5)
+  - {text: "I'd like to enter the Fastest Finger game", expected: fastest_finger_entry, group: fastest_finger}
+  - {text: "Please register me for the prize game", expected: fastest_finger_entry, group: fastest_finger}
+  - {text: "I want to participate in the giveaway", expected: fastest_finger_entry, group: fastest_finger}
+  - {text: "Put my name in for the Fastest Finger contest", expected: fastest_finger_entry, group: fastest_finger}
+  - {text: "Join me into the prize game", expected: fastest_finger_entry, group: fastest_finger}
+  # Questions about the game must NOT enter the user
+  - {text: "What can I win in the Fastest Finger game?", expected: fastest_finger_info, group: fastest_finger, note: "Question, not an entry"}
+  - {text: "How do I take part in the prize game?", expected: fastest_finger_info, group: fastest_finger, note: "Asks how, does not ask to be entered; if routed to the entry route, the action intent check still records nothing"}
+  - {text: "Is the prize game still running?", expected: fastest_finger_info, group: fastest_finger}
+  - {text: "Can anonymous users join the prize game?", expected: fastest_finger_info, group: fastest_finger}
+  - {text: "What are the rules of the Fastest Finger game?", expected: fastest_finger_info, group: fastest_finger}
+  # Neighbouring / unrelated messages
+  - {text: "I want to win a car", expected: fallback, group: fastest_finger, note: "Not a clear wish to enter; if routed to the entry route, the action intent check still records nothing"}
+  - {text: "Which game is on TV tonight?", expected: fallback, group: fastest_finger}

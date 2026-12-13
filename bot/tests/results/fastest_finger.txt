@@ -1,0 +1,136 @@
+Fastest Finger prize game - scenario tests
+Run: 2026-12-13 20:32:34  REDIS_URL=redis://redis:6379/0
+
+1) Required scenarios, one game, in order
+    anonymous user: outcome=anonymous_rejected rank=None prize=None
+      message: Only known (signed-in) users can take part in the Fastest Finger prize game, because every participant must be identified by a user ID or username. You are chatting anonymously, so I cannot register your entry. Please start a new conversation as a known user and ask to enter again.
+  [PASS] anonymous user is rejected
+  [PASS] anonymous user gets the reason
+  [PASS] anonymous attempt writes nothing to Redis
+    first known user (u1): outcome=won rank=1 prize=car
+      message: Congratulations! Your entry in the Fastest Finger prize game has been recorded as valid entry no. 1 of 6, and you have won a passenger car. Each user can win only one prize, so any further entry from your account will not count as a new entry. (This is a demo prize game with simulated rules.)
+  [PASS] first user wins the car
+    u1 again, same conversation: outcome=already_entered rank=1 prize=car
+      message: You have already entered the Fastest Finger prize game. Your entry was recorded as no. 1 and your prize is a passenger car. A repeated entry does not count as a new entry and cannot win an additional prize.
+  [PASS] same user, same conversation -> already_entered with the original result
+    u1 again, new conversation: outcome=already_entered rank=1 prize=car
+      message: You have already entered the Fastest Finger prize game. Your entry was recorded as no. 1 and your prize is a passenger car. A repeated entry does not count as a new entry and cannot win an additional prize.
+  [PASS] same user, new conversation -> already_entered
+  [PASS] same user known only by username -> already_entered
+    user u2: outcome=won rank=2 prize=laptop
+      message: Congratulations! Your entry in the Fastest Finger prize game has been recorded as valid entry no. 2 of 6, and you have won a laptop. Each user can win only one prize, so any further entry from your account will not count as a new entry. (This is a demo prize game with simulated rules.)
+  [PASS] user no. 2 gets prize 2 (laptop)
+    user u3: outcome=won rank=3 prize=mobile_phone
+      message: Congratulations! Your entry in the Fastest Finger prize game has been recorded as valid entry no. 3 of 6, and you have won a mobile phone. Each user can win only one prize, so any further entry from your account will not count as a new entry. (This is a demo prize game with simulated rules.)
+  [PASS] user no. 3 gets prize 3 (mobile_phone)
+    user u4: outcome=won rank=4 prize=keychain
+      message: Congratulations! Your entry in the Fastest Finger prize game has been recorded as valid entry no. 4 of 6, and you have won a keychain. Each user can win only one prize, so any further entry from your account will not count as a new entry. (This is a demo prize game with simulated rules.)
+  [PASS] user no. 4 gets prize 4 (keychain)
+    user u5: outcome=won rank=5 prize=keychain
+      message: Congratulations! Your entry in the Fastest Finger prize game has been recorded as valid entry no. 5 of 6, and you have won a keychain. Each user can win only one prize, so any further entry from your account will not count as a new entry. (This is a demo prize game with simulated rules.)
+  [PASS] user no. 5 gets prize 5 (keychain)
+    user u6: outcome=won rank=6 prize=keychain
+      message: Congratulations! Your entry in the Fastest Finger prize game has been recorded as valid entry no. 6 of 6, and you have won a keychain. Each user can win only one prize, so any further entry from your account will not count as a new entry. (This is a demo prize game with simulated rules.)
+  [PASS] user no. 6 gets prize 6 (keychain)
+    seventh user (u7): outcome=exhausted rank=None prize=None
+      message: Thank you for your interest! Unfortunately, all 6 prizes in the Fastest Finger prize game have already been awarded. The prize pool is exhausted, so new entries can no longer win a prize.
+  [PASS] seventh user -> exhausted
+  [PASS] exhausted message does not promise a prize
+  [PASS] earlier winner after exhaustion still sees own prize
+  [PASS] Redis holds exactly 6 winners
+  [PASS] winners are in rank order 1..6 with the right prizes
+  [PASS] every winner is a different user
+
+2) ActionResult matches the stored record
+    variables: {"mode": "enter", "processed_at": "2026-12-13T20:32:49.964+00:00", "game_id": "test-20261213203234-result", "prizes_total": 6, "identified_by": "user_id", "outcome": "won", "entry_recorded": true, "prize_awarded": true, "rank": 1, "prize_code": "car", "prize_name": "a passenger car", "entry_id": "1797193970009-0", "entered_at": "2026-12-13T20:32:50.009+00:00"}
+  [PASS] ok=True and no error
+  [PASS] variables contain 'outcome'
+  [PASS] variables contain 'game_id'
+  [PASS] variables contain 'rank'
+  [PASS] variables contain 'prize_code'
+  [PASS] variables contain 'prize_name'
+  [PASS] variables contain 'entry_id'
+  [PASS] variables contain 'entered_at'
+  [PASS] variables contain 'prizes_total'
+  [PASS] variables contain 'entry_recorded'
+  [PASS] variables contain 'prize_awarded'
+  [PASS] variables contain 'processed_at'
+  [PASS] rank / prize / entry_id / time equal the Redis record
+  [PASS] game_id is the test game
+  [PASS] message names the same prize as the variables
+  [PASS] user ID / username are not repeated in the result (rules, Art. 9)
+
+3) 20 different users enter at the same moment (separate processes)
+    outcomes: {'exhausted': 14, 'won': 6}
+  [PASS] exactly 6 winners
+  [PASS] all others get exhausted
+  [PASS] ranks 1..6 each given once
+  [PASS] prize matches rank for every winner
+
+4) The same user sends 20 entries at the same moment
+    outcomes: {'already_entered': 19, 'won': 1}
+  [PASS] one win, all other entries already_entered
+  [PASS] Redis holds a single winner
+
+5) Stress test of the Lua script: 300 entries from 200 users, 50 threads
+    outcomes: {'won': 6, 'exhausted': 288, 'already_entered': 6}
+  [PASS] exactly 6 prizes, 6 different users, correct order
+
+6) Redis is unreachable
+    entry while Redis is down: outcome=error rank=None prize=None
+      message: Sorry, your entry in the Fastest Finger prize game could not be processed right now because of a technical issue. Your entry has not been confirmed, so I cannot promise you a prize. Please try again a little later. If your entry was in fact recorded, trying again will show you its result.
+  [PASS] ok=False with outcome=error
+  [PASS] error details are kept for diagnosis
+  [PASS] no prize in the variables
+  [PASS] message says the entry is not confirmed and promises nothing
+  [PASS] info route falls back to the static rules (no override)
+
+7) Action process fails before returning a result
+  [PASS] static_response (fallback text) does not promise a prize
+
+8) Only a clear wish to enter registers an entry (rules, Art. 5)
+    'How do I take part in the prize game?': outcome=clarification_needed intent_check=question_about_game
+  [PASS] not an entry: 'How do I take part in the prize game?'
+    'What can I win in the Fastest Finger game?': outcome=clarification_needed intent_check=question_about_game
+  [PASS] not an entry: 'What can I win in the Fastest Finger game?'
+    'Hi, is the giveaway still open?': outcome=clarification_needed intent_check=question_about_game
+  [PASS] not an entry: 'Hi, is the giveaway still open?'
+    'Can anonymous users join the prize game?': outcome=clarification_needed intent_check=question_about_game
+  [PASS] not an entry: 'Can anonymous users join the prize game?'
+    'I want to win a car': outcome=clarification_needed intent_check=game_not_mentioned
+  [PASS] not an entry: 'I want to win a car'
+  [PASS] nothing was written to Redis
+    'Sign me up for the Fastest Finger game': outcome=won
+  [PASS] clear entry: 'Sign me up for the Fastest Finger game'
+    'Can you enter me in the prize game?': outcome=won
+  [PASS] clear entry: 'Can you enter me in the prize game?'
+    "Hello, I'd like to join the giveaway": outcome=won
+  [PASS] clear entry: "Hello, I'd like to join the giveaway"
+    'Could I join the prize game, please?': outcome=won
+  [PASS] clear entry: 'Could I join the prize game, please?'
+
+9) Info route is read-only and shows live status
+  [PASS] info before any entry: 6 remaining
+  [PASS] info does not register an entry
+    status line: Current status: 1 of 6 prizes have been awarded and 5 are still available.
+  [PASS] info after one entry: 1 awarded, 5 remaining
+
+10) End to end through ChatEngine (router + route + action)
+    [anonymous] 'I would like to enter the Fastest Finger prize game' -> fastest_finger_entry (0.973) outcome=anonymous_rejected
+  [PASS] anonymous entry request -> entry route, rejected
+    [e2e-user] 'Sign me up for the prize game please' -> fastest_finger_entry (0.917) outcome=won
+  [PASS] known user -> entry route, wins the car
+    [e2e-other] 'What prizes can I win in the prize game?' -> fastest_finger_info (0.844) outcome=status
+  [PASS] question about prizes -> info route, no entry
+    [e2e-asker] 'How do I take part in the prize game?' -> fastest_finger_entry (0.911) outcome=clarification_needed
+  [PASS] 'How do I take part...' does not register an entry, whichever route it reaches
+    [e2e-dreamer] 'I want to win a car' -> fastest_finger_entry (0.753) outcome=clarification_needed
+  [PASS] 'I want to win a car' does not register an entry
+    [e2e-user] 'What is the monthly fee for a current account?' -> account_fees (1.000) outcome=None
+  [PASS] unrelated question still goes to account_fees
+    [e2e-user] 'I lost my card' -> card_blocking (1.000) outcome=None
+  [PASS] unrelated question still goes to card_blocking
+
+Cleaned up 9 test games.
+
+SUMMARY: 67/67 checks passed
