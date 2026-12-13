@@ -94,6 +94,16 @@ Tijekom testiranja uočeni su problemi u postojećim rutama. U okviru ovog zadat
 4. **Primjer „What is the weather in Zagreb?" privlači nepovezane poruke** („What's the capital of Croatia?", score 0,612).
 5. **„What can you do?" završava na `loan_info`** s izjednačenim scoreom prema `agent_handoff`, jer `small_talk` nema primjer o mogućnostima bota.
 
+## Naknadni popravak (nakon analize u Zadatku 3)
+
+Analiza povijesti razgovora (Zadatak 3, `analysis/izvjestaj.md`, poglavlje 8) provukla je 28 različitih poruka iz priloženih razgovora kroz današnji router. Pritom je otkrila granicu koju testovi ovog zadatka nisu dovoljno jasno pokazali: „What is the daily ATM withdrawal limit?" odlazio je na `account_fees` (0,698) umjesto na `card_management`. Poruku je privukao primjer „Is there an ATM fee for withdrawing cash at another bank?". Odgovor (dnevni limit podizanja 1.000 €) postoji u `card_management.md`, pa je korisnik ostajao bez podatka koji bot ima.
+
+Znak upozorenja postojao je već ovdje. Test „How do I set a higher ATM withdrawal limit?" prošao je kao `AMBIGUOUS`, s razlikom od samo 0,015 prema `account_fees`, ali to nije bilo navedeno među poznatim ograničenjima.
+
+- **Promjena:** u `card_management` dodan je primjer „How much cash can I withdraw per day?".
+- **Rezultat:** poruka iz povijesti sada ide na `card_management` (0,813, razlika 0,115). Svih 81 slučajeva u `route_cases.yaml` daje identične rezultate kao prije promjene (`bot/tests/results/atm_limit_fix.txt`), pa regresija nema.
+- **Ograničenje:** primjer je dodan nakon što je poruka iz povijesti viđena, pa njezin prolaz nije neovisan dokaz. Test „How do I set a higher ATM withdrawal limit?" i dalje je `AMBIGUOUS` (0,666 naspram 0,651), pa granica limit ↔ naknada za bankomat ostaje osjetljiva.
+
 ## Izmjene izvan direktorija `bot/`
 
 - `Dockerfile`: u `COPY` dodana je datoteka `.python-version`. Bez nje `uv` instalira najnoviji Python (3.15), za koji `onnxruntime` 1.27 nema wheel, pa build ne uspije. Izmjena je bila nužna za pokretanje okruženja i ne mijenja ponašanje aplikacije.
