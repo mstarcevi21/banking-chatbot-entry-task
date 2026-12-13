@@ -1,0 +1,312 @@
+{
+  "razgovori": 100,
+  "poruke": 320,
+  "korisnicke_poruke": 110,
+  "odgovori_bota": 210,
+  "dataset": {
+    "razlicite_korisnicke_poruke": 28,
+    "korisnicki_profili": 20,
+    "profili_s_razgovorima": 15,
+    "razgovora_po_profilu": [
+      5
+    ],
+    "anonimni_razgovori": 25,
+    "razdoblje_od": "2026-04-01",
+    "razdoblje_do": "2026-05-24",
+    "razgovori_s_1_okretom": 90,
+    "razgovori_s_2_okreta": 10,
+    "trajanja_razgovora_s": {
+      "30.0": 90,
+      "65.0": 10
+    },
+    "ocjene_na_zadnjem_odgovoru": 85,
+    "ocjene_na_ostalim_odgovorima": 0,
+    "razliciti_tekstovi_pozdrava": 1,
+    "najcesce_poruke": {
+      "Increment my Redis demo counter and tell me its value.": 10,
+      "I would like information about a personal loan.": 10,
+      "What documents do I need?": 10,
+      "What is the weather in Zagreb?": 10,
+      "What documents do I need for a home loan?": 5
+    },
+    "poruke_10x": 4,
+    "tekstovi_fiksnih_odgovora": {
+      "account_balance": 2,
+      "agent_handoff": 1,
+      "fallback": 3
+    }
+  },
+  "pregled": {
+    "okreta": 110,
+    "fallback_okreta": 14,
+    "fallback_%": 12.7,
+    "handoff_razgovora": 8,
+    "ocijenjenih_odgovora": 85,
+    "pozitivnih": 50,
+    "negativnih": 35,
+    "udio_pozitivnih_%": 58.8
+  },
+  "po_ruti": [
+    {
+      "route": "loan_info",
+      "odgovora": 26,
+      "ocijenjeno": 14,
+      "pozitivno": 11,
+      "negativno": 3,
+      "tip": "rag",
+      "udio_odgovora_%": 23.6,
+      "udio_pozitivnih_od_ocijenjenih_%": 79.0
+    },
+    {
+      "route": "small_talk",
+      "odgovora": 17,
+      "ocijenjeno": 12,
+      "pozitivno": 5,
+      "negativno": 7,
+      "tip": "llm",
+      "udio_odgovora_%": 15.5,
+      "udio_pozitivnih_od_ocijenjenih_%": 42.0
+    },
+    {
+      "route": "fallback",
+      "odgovora": 14,
+      "ocijenjeno": 13,
+      "pozitivno": 0,
+      "negativno": 13,
+      "tip": "fallback",
+      "udio_odgovora_%": 12.7,
+      "udio_pozitivnih_od_ocijenjenih_%": 0.0
+    },
+    {
+      "route": "card_blocking",
+      "odgovora": 13,
+      "ocijenjeno": 13,
+      "pozitivno": 9,
+      "negativno": 4,
+      "tip": "rag",
+      "udio_odgovora_%": 11.8,
+      "udio_pozitivnih_od_ocijenjenih_%": 69.0
+    },
+    {
+      "route": "account_balance",
+      "odgovora": 12,
+      "ocijenjeno": 5,
+      "pozitivno": 0,
+      "negativno": 5,
+      "tip": "static",
+      "udio_odgovora_%": 10.9,
+      "udio_pozitivnih_od_ocijenjenih_%": 0.0
+    },
+    {
+      "route": "redis_counter",
+      "odgovora": 10,
+      "ocijenjeno": 10,
+      "pozitivno": 9,
+      "negativno": 1,
+      "tip": "llm + akcija",
+      "udio_odgovora_%": 9.1,
+      "udio_pozitivnih_od_ocijenjenih_%": 90.0
+    },
+    {
+      "route": "weather_lookup",
+      "odgovora": 10,
+      "ocijenjeno": 10,
+      "pozitivno": 8,
+      "negativno": 2,
+      "tip": "llm + akcija",
+      "udio_odgovora_%": 9.1,
+      "udio_pozitivnih_od_ocijenjenih_%": 80.0
+    },
+    {
+      "route": "agent_handoff",
+      "odgovora": 8,
+      "ocijenjeno": 8,
+      "pozitivno": 8,
+      "negativno": 0,
+      "tip": "handoff",
+      "udio_odgovora_%": 7.3,
+      "udio_pozitivnih_od_ocijenjenih_%": 100.0
+    }
+  ],
+  "anonimni_vs_poznati": [
+    {
+      "anonymous": "poznati",
+      "razgovora": 75,
+      "okreta": 85,
+      "ocijenjeno": 65,
+      "pozitivno": 38,
+      "udio_pozitivnih_%": 58.5,
+      "ocekivana_ruta_%": 83.5
+    },
+    {
+      "anonymous": "anonimni",
+      "razgovora": 25,
+      "okreta": 25,
+      "ocijenjeno": 20,
+      "pozitivno": 12,
+      "udio_pozitivnih_%": 60.0,
+      "ocekivana_ruta_%": 80.0
+    }
+  ],
+  "routing": {
+    "okreta_s_ocekivanom_rutom": 91,
+    "udio_%": 82.7,
+    "pogresnih_okreta": 19
+  },
+  "nekonzistentne_poruke": {
+    "I need to speak to a human agent.": {
+      "agent_handoff": 3,
+      "small_talk": 1
+    },
+    "This bot is not helping. Connect me to support.": {
+      "agent_handoff": 2,
+      "small_talk": 1
+    },
+    "What documents do I need for a home loan?": {
+      "loan_info": 3,
+      "fallback": 2
+    },
+    "What documents do I need?": {
+      "loan_info": 5,
+      "small_talk": 5
+    }
+  },
+  "fallback": {
+    "ukupno": 14,
+    "nedostajuca_tema": 10,
+    "promaseno": 4,
+    "negativno_od_ocijenjenih": "13/13",
+    "danas_pokriveno_rutama_zadatka_1": 4,
+    "danas_djelomicno_pokriveno": 2
+  },
+  "handoff": {
+    "zahtjeva_za_covjekom": 12,
+    "zavrsilo_handoffom": 8,
+    "promaseno": 4,
+    "promaseno_na_rute": {
+      "small_talk": 2,
+      "fallback": 2
+    },
+    "handoff_ocjene": {
+      "1.0": 8
+    },
+    "handed_to_agent_jednako_handoff_requested": true,
+    "poruka_nakon_handoffa": 0
+  },
+  "uzroci_negativnih": {
+    "pogrešna ruta": 19,
+    "nedostajuća tema": 9,
+    "ograničenje funkcionalnosti": 5,
+    "pogrešan sadržaj na ispravnoj ruti": 2
+  },
+  "ocjena_po_ispravnosti_rute": {
+    "pogrešna ruta": {
+      "ocijenjeno": 19,
+      "udio_pozitivnih_%": 0.0
+    },
+    "ispravna ruta": {
+      "ocijenjeno": 66,
+      "udio_pozitivnih_%": 75.8
+    }
+  },
+  "ocjena_po_okretu": {
+    "1": {
+      "ocijenjeno": 75,
+      "udio_pozitivnih_%": 60.0
+    },
+    "2": {
+      "ocijenjeno": 10,
+      "udio_pozitivnih_%": 50.0
+    }
+  },
+  "rag": {
+    "rag_odgovora": 39,
+    "s_dokumentima": 33,
+    "bez_dokumenata": 6,
+    "bez_dokumenata_i_pogresna_ruta": 6,
+    "razliciti_chunkovi": 3
+  },
+  "akcije": {
+    "rezultata_akcija": 20,
+    "neuspjelih": 2,
+    "neuspjeli_bez_izmisljenog_podatka": 2,
+    "nepodudaranja": 1,
+    "redis_vrijednosti_redom": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "redis_razlicitih_kljuceva": 6,
+    "redis_okreta_s_kljucem_poznatog_korisnika": 5,
+    "redis_okreta_anonimnih": 5
+  },
+  "visekoracni": {
+    "dvokoracnih_razgovora": 10,
+    "prvi_korak": [
+      "I would like information about a personal loan."
+    ],
+    "drugi_korak": [
+      "What documents do I need?"
+    ],
+    "drugi_korak_rute": {
+      "loan_info": 5,
+      "small_talk": 5
+    },
+    "drugi_korak_ocjene_po_ruti": {
+      "loan_info": 1.0,
+      "small_talk": 0.0
+    }
+  },
+  "okreta_tocno_povijesno_prema_danasnjoj_oznaci": 87,
+  "danasnji_router_prije_popravka": {
+    "poruka_tocno_danas": 25,
+    "poruka_ukupno": 28,
+    "okreta_tocno_danas": 104,
+    "okreta_ukupno": 110,
+    "povijesno_pogresnih_okreta": 19,
+    "povijesno_pogresnih_okreta_danas_tocno": 19,
+    "i_dalje_pogresno": [
+      {
+        "poruka": "Do you support instant SEPA payments?",
+        "ocekivano_danas": "account_fees",
+        "danas": "fallback",
+        "score": 0.54
+      },
+      {
+        "poruka": "How do I change my standing order?",
+        "ocekivano_danas": "fallback",
+        "danas": "card_management",
+        "score": 0.552
+      },
+      {
+        "poruka": "What is the daily ATM withdrawal limit?",
+        "ocekivano_danas": "card_management",
+        "danas": "account_fees",
+        "score": 0.698
+      }
+    ]
+  },
+  "danasnji_router": {
+    "poruka_tocno_danas": 27,
+    "poruka_ukupno": 28,
+    "okreta_tocno_danas": 108,
+    "okreta_ukupno": 110,
+    "povijesno_pogresnih_okreta": 19,
+    "povijesno_pogresnih_okreta_danas_tocno": 19,
+    "i_dalje_pogresno": [
+      {
+        "poruka": "How do I change my standing order?",
+        "ocekivano_danas": "fallback",
+        "danas": "card_management",
+        "score": 0.552
+      }
+    ]
+  }
+}

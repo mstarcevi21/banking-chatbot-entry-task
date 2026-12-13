@@ -1,0 +1,29 @@
+poruka,ocekivana_ruta_tada,ocekivana_ruta_danas,tema,obrazlozenje
+Can I apply for a personal loan?,loan_info,loan_info,krediti,Pitanje o mogućnosti dobivanja kredita.
+Can I open a savings account for my child?,fallback,fallback,otvaranje računa / štednja,"Ni tada ni danas ne postoji ruta za otvaranje računa ili štednju; fallback je ispravan, ali otkriva nedostajuću temu."
+Can a bank employee call me?,agent_handoff,agent_handoff,ljudski agent,Traži kontakt sa zaposlenikom.
+Did my salary arrive today?,account_balance,account_balance,osobni podaci računa,Upit o vlastitim transakcijama.
+Do you support instant SEPA payments?,fallback,account_fees|fallback,plaćanja,"Tada nije bilo rute za plaćanja. Pitanje je postoji li usluga, a ne koliko košta; današnji cjenik (account_fees) instant plaćanje samo usput spominje, pa su prihvatljivi i account_fees i fallback."
+Goodbye and thank you.,small_talk,small_talk,razgovor,Pozdrav na kraju razgovora.
+Hello!,small_talk,small_talk,razgovor,Pozdrav.
+How do I change my standing order?,fallback,fallback,plaćanja,"Nema rute za upravljanje trajnim nalozima; cjenik danas navodi samo naknadu, ne postupak. Nedostajuća tema."
+How do you decide if I am eligible for a loan?,loan_info,loan_info,krediti,Uvjeti za kredit.
+How much does an international transfer cost?,fallback,account_fees,naknade,Tada nije bilo rute za naknade; danas je pokriva account_fees (Zadatak 1).
+I lost my debit card.,card_blocking,card_blocking,izgubljena / ukradena kartica,Izgubljena kartica.
+I need to speak to a human agent.,agent_handoff,agent_handoff,ljudski agent,Izričit zahtjev za agentom.
+"I want a real person, please.",agent_handoff,agent_handoff,ljudski agent,Izričit zahtjev za osobom.
+I would like information about a personal loan.,loan_info,loan_info,krediti,Informacije o gotovinskom kreditu.
+Increment my Redis demo counter and tell me its value.,redis_counter,redis_counter,demo funkcije,Izričit zahtjev za Redis demo.
+"My card was stolen, block it now!",card_blocking,card_blocking,izgubljena / ukradena kartica,Hitna blokada ukradene kartice.
+Show my five latest transactions.,account_balance,account_balance,osobni podaci računa,Upit o vlastitim transakcijama.
+Someone stole my credit card.,card_blocking,card_blocking,izgubljena / ukradena kartica,Ukradena kartica — hitan slučaj.
+Thanks for your help.,small_talk,small_talk,razgovor,Zahvala.
+There are transactions on my card that I did not make.,card_blocking,card_blocking,izgubljena / ukradena kartica,Neovlaštene transakcije; ruta card_blocking opisuje i ovaj slučaj.
+This bot is not helping. Connect me to support.,agent_handoff,agent_handoff,ljudski agent,Nezadovoljstvo i izričit zahtjev za podrškom; primjer gotovo doslovno postoji u ruti agent_handoff.
+What documents do I need for a home loan?,loan_info,loan_info,krediti,Dokumentacija za stambeni kredit.
+What documents do I need?,loan_info,loan_info,krediti,Uvijek drugi korak nakon pitanja o gotovinskom kreditu; smisao ovisi o kontekstu razgovora.
+What is my current account balance?,account_balance,account_balance,osobni podaci računa,Stanje računa.
+What is the daily ATM withdrawal limit?,fallback,card_management,kartice,Tada nije bilo rute za limite; danas ih pokriva card_management (Zadatak 1).
+What is the interest rate on a car loan?,loan_info,loan_info,krediti,Kamatna stopa za auto kredit.
+What is the weather in Zagreb?,weather_lookup,weather_lookup,demo funkcije,Izričit zahtjev za vremensku prognozu.
+Who are you?,small_talk,small_talk,razgovor,Pitanje o botu.
