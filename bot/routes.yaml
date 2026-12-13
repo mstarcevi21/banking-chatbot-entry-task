@@ -4,7 +4,8 @@ welcome:
   message: >
     Welcome! I am a demo banking assistant. I can help with blocking a lost or stolen card,
     managing your card (activation, PIN, limits, mobile wallets), account and service fees,
-    loan information, branch and contact details, or connecting you to a human agent.
+    loan information, branch and contact details, the Fastest Finger prize game,
+    or connecting you to a human agent.
 
 routes:
   - id: card_blocking
@@ -163,6 +164,79 @@ routes:
       I understand. I will mark this conversation for handoff to a human agent.
       In a real banking system, a support representative would continue from here.
 
+  - id: fastest_finger_entry
+    name: Fastest Finger Prize Game Entry
+    description: >
+      User clearly wants to enter, join or take part in the "Fastest Finger" prize game
+      right now. Not a question about the rules, prizes or status of the game.
+    type: static
+    examples:
+      - I want to enter the prize game
+      - Sign me up for the Fastest Finger game
+      - I want to take part in the Fastest Finger prize game
+      - Enter me in the giveaway
+      - Count me in for the prize game
+      - Register my entry for the Fastest Finger contest
+      - Let me join the prize game now
+    # Shown only if the action itself crashes or times out before returning a
+    # result. It must never promise a prize (game rules, Article 8).
+    static_response: >
+      Sorry, your entry in the Fastest Finger prize game could not be processed right now
+      because of a technical issue. Your entry has not been confirmed, so I cannot promise
+      you a prize. Please try again a little later.
+    on_enter:
+      script: actions/fastest_finger.py
+      timeout_seconds: 5
+      config:
+        mode: enter
+        # Register only messages that mention the game and are not questions
+        # (rules, Article 5); otherwise explain how to enter and write nothing.
+        require_clear_intent: true
+        key_prefix: fastest_finger
+        # Change game_id to start a new, empty game. Old results stay in Redis.
+        game_id: najbrzi-prst-2026-12
+        prizes: &fastest_finger_prizes
+          - {code: car, name: a passenger car}
+          - {code: laptop, name: a laptop}
+          - {code: mobile_phone, name: a mobile phone}
+          - {code: keychain, name: a keychain}
+          - {code: keychain, name: a keychain}
+          - {code: keychain, name: a keychain}
+
+  - id: fastest_finger_info
+    name: Fastest Finger Prize Game Information
+    description: >
+      User asks about the "Fastest Finger" prize game without asking to enter it:
+      what the game is, how it works, who can take part, what the prizes are,
+      or whether prizes are still available.
+    type: static
+    examples:
+      - What is the Fastest Finger prize game?
+      - How does the prize game work?
+      - What prizes can I win in the Fastest Finger game?
+      - Who is allowed to enter the Fastest Finger game?
+      - Do I need to be signed in to play the Fastest Finger game?
+      - Are there still prizes left in the prize game?
+      - How many prizes are there in the giveaway?
+    # Rules summary without the live status; used if Redis is unavailable.
+    static_response: &fastest_finger_info |
+      Fastest Finger is a demo prize game run by Demo Bank (simulated rules).
+
+      - Who can take part: only known users identified by a user ID or username. Anonymous chats cannot enter.
+      - How to enter: tell me clearly that you want to enter the prize game. Asking about the game does not enter you.
+      - Prizes, in order of valid entries: 1st a passenger car, 2nd a laptop, 3rd a mobile phone, 4th to 6th a keychain each.
+      - Each user can take part only once and win at most one prize, no matter how many conversations they start.
+      - When all six prizes have been awarded, new entries can no longer win.
+    on_enter:
+      script: actions/fastest_finger.py
+      timeout_seconds: 5
+      config:
+        mode: info
+        key_prefix: fastest_finger
+        game_id: najbrzi-prst-2026-12
+        prizes: *fastest_finger_prizes
+        info_text: *fastest_finger_info
+
   - id: redis_counter
     name: Redis Counter Demo
     description: User wants to test Redis, count something, increment a counter, or see a simple memory/state demo.
@@ -214,4 +288,4 @@ fallback:
   response: >
     I am not sure which banking topic this belongs to. Could you rephrase your question
     or ask about card blocking, card management, fees, loans, account balance,
-    branch and contact details, or general banking help?
+    branch and contact details, the Fastest Finger prize game, or general banking help?
