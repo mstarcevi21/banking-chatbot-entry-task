@@ -338,3 +338,5 @@ Prioritet je određen prema riziku za korisnika i banku, zatim prema broju pogo�
 | `requirements.txt` | paketi za ponovno pokretanje bilježnice |
 | `../bot/tests/history_cases.yaml`, `../bot/tests/results/history_v1.txt`, `history_v2.txt` | provjera istih poruka današnjim routerom, prije i nakon popravka |
 | `../bot/tests/results/atm_limit_fix.txt` | puni test routinga nakon popravka (bez regresija) |
+
+Datoteke za provjeru današnjim routerom namjerno su u `bot/tests/`, a ne u `analysis/`. Pokreće ih API kontejner, u koji je montiran samo direktorij `bot/`, a služe i kao regresijski test za buduće izmjene ruta.
