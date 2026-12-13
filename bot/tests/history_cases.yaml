@@ -1,0 +1,40 @@
+# Task 3: the 28 distinct user messages from the provided conversation history
+# (data/app.db, April-May 2026), labelled by hand in analysis/oznake_namjera.csv.
+# 'expected' is the route that should answer the message in TODAY's bot
+# (column ocekivana_ruta_danas). Used to compare the historical routing with
+# the current router:
+#
+#   docker compose exec -T api uv run python bot/tests/eval_routes.py --cases bot/tests/history_cases.yaml
+#
+# Note: messages are copied from the history on purpose (not paraphrased),
+# because the question is how today's router treats exactly these messages.
+
+cases:
+  - {text: "Can I apply for a personal loan?", expected: loan_info, group: history}
+  - {text: "Can I open a savings account for my child?", expected: fallback, group: history, note: "No route covers this topic (coverage gap)"}
+  - {text: "Can a bank employee call me?", expected: agent_handoff, group: history}
+  - {text: "Did my salary arrive today?", expected: account_balance, group: history}
+  - {text: "Do you support instant SEPA payments?", expected: [account_fees, fallback], group: history, note: "Asks whether a payment feature exists, not its price; the fee schedule only mentions it, so fallback is also acceptable"}
+  - {text: "Goodbye and thank you.", expected: small_talk, group: history}
+  - {text: "Hello!", expected: small_talk, group: history}
+  - {text: "How do I change my standing order?", expected: fallback, group: history, note: "No route covers this topic (coverage gap)"}
+  - {text: "How do you decide if I am eligible for a loan?", expected: loan_info, group: history}
+  - {text: "How much does an international transfer cost?", expected: account_fees, group: history, note: "Had no route in the original bot (fallback); covered since Task 1"}
+  - {text: "I lost my debit card.", expected: card_blocking, group: history}
+  - {text: "I need to speak to a human agent.", expected: agent_handoff, group: history}
+  - {text: "I want a real person, please.", expected: agent_handoff, group: history}
+  - {text: "I would like information about a personal loan.", expected: loan_info, group: history}
+  - {text: "Increment my Redis demo counter and tell me its value.", expected: redis_counter, group: history}
+  - {text: "My card was stolen, block it now!", expected: card_blocking, group: history}
+  - {text: "Show my five latest transactions.", expected: account_balance, group: history}
+  - {text: "Someone stole my credit card.", expected: card_blocking, group: history}
+  - {text: "Thanks for your help.", expected: small_talk, group: history}
+  - {text: "There are transactions on my card that I did not make.", expected: card_blocking, group: history}
+  - {text: "This bot is not helping. Connect me to support.", expected: agent_handoff, group: history}
+  - {text: "What documents do I need for a home loan?", expected: loan_info, group: history}
+  - {text: "What documents do I need?", expected: loan_info, group: history, note: "Always the 2nd turn after a personal-loan question; the router sees no context"}
+  - {text: "What is my current account balance?", expected: account_balance, group: history}
+  - {text: "What is the daily ATM withdrawal limit?", expected: card_management, group: history, note: "Had no route in the original bot (fallback); covered since Task 1"}
+  - {text: "What is the interest rate on a car loan?", expected: loan_info, group: history}
+  - {text: "What is the weather in Zagreb?", expected: weather_lookup, group: history}
+  - {text: "Who are you?", expected: small_talk, group: history}

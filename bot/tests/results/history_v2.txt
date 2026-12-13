@@ -1,0 +1,169 @@
+Routing evaluation | threshold = 0.55 | cases = 28
+====================================================================================================
+PASS [history/en] Can I apply for a personal loan?
+     expected: loan_info              selected: loan_info              score: 0.780
+     nearest example: 'Am I eligible for a loan?' (loan_info)
+     runner-up: agent_handoff (0.565), margin 0.216
+
+PASS [history/en] Can I open a savings account for my child?
+     expected: fallback               selected: fallback               score: 0.510
+     nearest example: 'What are the opening hours of your bank branches?' (branch_contact_info)
+     runner-up: account_fees (0.506), margin 0.004
+     note: No route covers this topic (coverage gap)
+
+PASS [history/en] Can a bank employee call me?
+     expected: agent_handoff          selected: agent_handoff          score: 0.775
+     nearest example: 'Can someone call me?' (agent_handoff)
+     runner-up: branch_contact_info (0.705), margin 0.070
+
+PASS [history/en] Did my salary arrive today?
+     expected: account_balance        selected: account_balance        score: 0.948
+     nearest example: 'Did my salary arrive?' (account_balance)
+     runner-up: agent_handoff (0.517), margin 0.430
+
+PASS [history/en] Do you support instant SEPA payments? [NEAR-THRESHOLD]
+     expected: account_fees | fallback selected: fallback               score: 0.540
+     nearest example: "Is the bank's support line available 24/7?" (branch_contact_info)
+     runner-up: card_management (0.506), margin 0.034
+     note: Asks whether a payment feature exists, not its price; the fee schedule only mentions it, so fallback is also acceptable
+
+PASS [history/en] Goodbye and thank you.
+     expected: small_talk             selected: small_talk             score: 0.909
+     nearest example: 'Goodbye' (small_talk)
+     runner-up: fastest_finger_entry (0.490), margin 0.418
+
+PASS [history/en] Hello!
+     expected: small_talk             selected: small_talk             score: 0.918
+     nearest example: 'Hello' (small_talk)
+     runner-up: agent_handoff (0.572), margin 0.346
+
+FAIL [history/en] How do I change my standing order? [NEAR-THRESHOLD]
+     expected: fallback               selected: card_management        score: 0.552
+     nearest example: 'How can I change my PIN?' (card_management)
+     runner-up: redis_counter (0.514), margin 0.039
+     note: No route covers this topic (coverage gap)
+
+PASS [history/en] How do you decide if I am eligible for a loan?
+     expected: loan_info              selected: loan_info              score: 0.905
+     nearest example: 'Am I eligible for a loan?' (loan_info)
+     runner-up: account_balance (0.558), margin 0.346
+
+PASS [history/en] How much does an international transfer cost?
+     expected: account_fees           selected: account_fees           score: 0.772
+     nearest example: 'What is the fee for an international payment?' (account_fees)
+     runner-up: account_balance (0.525), margin 0.247
+     note: Had no route in the original bot (fallback); covered since Task 1
+
+PASS [history/en] I lost my debit card.
+     expected: card_blocking          selected: card_blocking          score: 0.865
+     nearest example: 'I lost my card' (card_blocking)
+     runner-up: card_management (0.708), margin 0.157
+
+PASS [history/en] I need to speak to a human agent.
+     expected: agent_handoff          selected: agent_handoff          score: 0.879
+     nearest example: 'Can I speak with an agent?' (agent_handoff)
+     runner-up: branch_contact_info (0.533), margin 0.346
+
+PASS [history/en] I want a real person, please.
+     expected: agent_handoff          selected: agent_handoff          score: 0.932
+     nearest example: 'I need a real person' (agent_handoff)
+     runner-up: small_talk (0.562), margin 0.370
+
+PASS [history/en] I would like information about a personal loan.
+     expected: loan_info              selected: loan_info              score: 0.796
+     nearest example: 'What is the interest rate for a personal loan?' (loan_info)
+     runner-up: branch_contact_info (0.626), margin 0.170
+
+PASS [history/en] Increment my Redis demo counter and tell me its value.
+     expected: redis_counter          selected: redis_counter          score: 0.791
+     nearest example: 'Increase my demo counter' (redis_counter)
+     runner-up: weather_lookup (0.535), margin 0.255
+
+PASS [history/en] My card was stolen, block it now!
+     expected: card_blocking          selected: card_blocking          score: 0.875
+     nearest example: 'My card was stolen' (card_blocking)
+     runner-up: card_management (0.659), margin 0.216
+
+PASS [history/en] Show my five latest transactions.
+     expected: account_balance        selected: account_balance        score: 0.896
+     nearest example: 'Show my latest transactions' (account_balance)
+     runner-up: redis_counter (0.514), margin 0.382
+
+PASS [history/en] Someone stole my credit card.
+     expected: card_blocking          selected: card_blocking          score: 0.869
+     nearest example: 'My card was stolen' (card_blocking)
+     runner-up: card_management (0.639), margin 0.230
+
+PASS [history/en] Thanks for your help.
+     expected: small_talk             selected: small_talk             score: 0.874
+     nearest example: 'Thanks' (small_talk)
+     runner-up: loan_info (0.550), margin 0.324
+
+PASS [history/en] There are transactions on my card that I did not make.
+     expected: card_blocking          selected: card_blocking          score: 0.738
+     nearest example: 'Someone used my card without permission' (card_blocking)
+     runner-up: account_balance (0.665), margin 0.073
+
+PASS [history/en] This bot is not helping. Connect me to support.
+     expected: agent_handoff          selected: agent_handoff          score: 0.758
+     nearest example: 'This chatbot is not helping' (agent_handoff)
+     runner-up: branch_contact_info (0.582), margin 0.176
+
+PASS [history/en] What documents do I need for a home loan?
+     expected: loan_info              selected: loan_info              score: 0.924
+     nearest example: 'What documents do I need for a loan?' (loan_info)
+     runner-up: branch_contact_info (0.552), margin 0.372
+
+PASS [history/en] What documents do I need?
+     expected: loan_info              selected: loan_info              score: 0.858
+     nearest example: 'What documents do I need for a loan?' (loan_info)
+     runner-up: branch_contact_info (0.513), margin 0.345
+     note: Always the 2nd turn after a personal-loan question; the router sees no context
+
+PASS [history/en] What is my current account balance?
+     expected: account_balance        selected: account_balance        score: 0.923
+     nearest example: 'What is my account balance?' (account_balance)
+     runner-up: account_fees (0.672), margin 0.251
+
+PASS [history/en] What is the daily ATM withdrawal limit?
+     expected: card_management        selected: card_management        score: 0.813
+     nearest example: 'How much cash can I withdraw per day?' (card_management)
+     runner-up: account_fees (0.698), margin 0.115
+     note: Had no route in the original bot (fallback); covered since Task 1
+
+PASS [history/en] What is the interest rate on a car loan?
+     expected: loan_info              selected: loan_info              score: 0.825
+     nearest example: 'What is the interest rate for a personal loan?' (loan_info)
+     runner-up: account_fees (0.552), margin 0.272
+
+PASS [history/en] What is the weather in Zagreb?
+     expected: weather_lookup         selected: weather_lookup         score: 1.000
+     nearest example: 'What is the weather in Zagreb?' (weather_lookup)
+     runner-up: small_talk (0.450), margin 0.550
+
+PASS [history/en] Who are you?
+     expected: small_talk             selected: small_talk             score: 1.000
+     nearest example: 'Who are you?' (small_talk)
+     runner-up: agent_handoff (0.561), margin 0.439
+
+====================================================================================================
+Summary by expected route
+  account_balance            3/3   passed
+  account_fees               1/1   passed
+  account_fees | fallback    1/1   passed
+  agent_handoff              4/4   passed
+  card_blocking              4/4   passed
+  card_management            1/1   passed
+  fallback                   1/2   passed
+  loan_info                  6/6   passed
+  redis_counter              1/1   passed
+  small_talk                 4/4   passed
+  weather_lookup             1/1   passed
+
+Summary by group
+  history                   27/28  passed
+
+Summary by language
+  en                        27/28  passed
+
+TOTAL: 27/28 passed (96 %)
